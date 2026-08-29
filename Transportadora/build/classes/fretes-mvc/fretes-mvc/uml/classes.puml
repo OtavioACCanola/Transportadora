@@ -1,0 +1,23 @@
+@startuml
+skinparam classAttributeIconSize 0
+package "br.com.fretesmvc.model" {
+  class Transportadora { +id : UUID +razaoSocial : String +cnpj : String +endereco : String }
+  abstract class Veiculo { +id:UUID +placa:String +modelo:String +getTipo():TipoVeiculo }
+  class Moto
+  class Carro
+  class Caminhao
+  class Motorista { +id:UUID +nome:String +cpf:String +cnh:String +telefone:String }
+  class Rota { +id:UUID +origem:String +destino:String +distanciaKm:double }
+  class Frete { +id:UUID +dataHora:LocalDateTime +valor:double }
+  enum TipoVeiculo { MOTO; CARRO; CAMINHAO }
+}
+Veiculo <|-- Moto
+Veiculo <|-- Carro
+Veiculo <|-- Caminhao
+Transportadora "1" o-- "*" Veiculo
+Transportadora "1" o-- "*" Motorista
+Frete --> Transportadora
+Frete --> Motorista
+Frete --> Veiculo
+Frete --> Rota
+@enduml

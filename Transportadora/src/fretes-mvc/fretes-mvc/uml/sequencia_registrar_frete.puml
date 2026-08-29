@@ -1,0 +1,20 @@
+@startuml
+actor Usuario as U
+participant "FretePanel" as View
+participant "FreteController" as Ctrl
+participant "VeiculoDAO" as Vei
+participant "RotaDAO" as Rot
+participant "FreteDAO" as Fre
+U -> View : clicar Registrar
+View -> Ctrl : registrarFrete(tId,mId,vId,rId)
+Ctrl -> Ctrl : calcularValor(vId,rId)
+Ctrl -> Vei : findById(vId)
+Vei --> Ctrl : Veiculo
+Ctrl -> Rot : findById(rId)
+Rot --> Ctrl : Rota
+Ctrl -> Ctrl : valor = estrategia.calcular(v,r)
+Ctrl -> Fre : salvar(Frete)
+Fre --> Ctrl : ok
+Ctrl --> View : concluído
+View -> U : mensagem "Frete registrado com sucesso"
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor Administrador
+actor Motorista
+rectangle Sistema {
+  usecase "Cadastrar Transportadora" as RF01
+  usecase "Cadastrar Veículo" as RF02
+  usecase "Cadastrar Motorista" as RF03
+  usecase "Cadastrar Rota" as RF04
+  usecase "Calcular Frete" as RF05
+  usecase "Gerar Relatórios" as RF06
+  usecase "Consultar Pagamentos" as RF07
+}
+Administrador --> RF01
+Administrador --> RF02
+Administrador --> RF03
+Administrador --> RF04
+Motorista --> RF05
+Administrador --> RF06
+Motorista --> RF07
+@enduml
